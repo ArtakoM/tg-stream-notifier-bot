@@ -1,0 +1,7 @@
+# For LOCAL testing only (npx wrangler dev).
+# Copy this file to ".dev.vars" and fill in real values.
+# Never commit the real .dev.vars file — it holds secrets (already gitignored).
+
+TELEGRAM_BOT_TOKEN=123456:your-bot-token-from-botfather
+TWITCH_CLIENT_ID=your-twitch-client-id
+TWITCH_CLIENT_SECRET=your-twitch-client-secret

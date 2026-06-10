@@ -1,0 +1,16 @@
+{
+  "name": "tg-stream-notifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Notifies a Telegram channel when a Twitch stream goes live.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "kv:create": "wrangler kv namespace create STATE"
+  },
+  "devDependencies": {
+    "wrangler": "^3.95.0"
+  }
+}

@@ -1,0 +1,41 @@
+name = "tg-stream-notifier"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# How often to check Twitch. "* * * * *" = every minute.
+# Want it gentler? Use "*/2 * * * *" (every 2 min) or "*/5 * * * *" (every 5 min).
+[triggers]
+crons = ["* * * * *"]
+
+# ---------------------------------------------------------------------------
+# Editable settings. These are safe to view and change any time in the
+# Cloudflare dashboard:  your Worker -> Settings -> Variables and Secrets.
+# Changing them there takes effect on the next check (no redeploy needed).
+# ---------------------------------------------------------------------------
+[vars]
+# The Twitch channel to watch (the name from twitch.tv/<name>), lowercase.
+TWITCH_LOGIN = "ninja"
+
+# Where to post. For a PUBLIC channel/group this is just @itsusername.
+TELEGRAM_CHAT_ID = "@yourchannel"
+
+# Your announcement. Placeholders get filled in automatically:
+#   {streamer}  {title}  {game}  {url}
+MESSAGE_TEXT = "🔴 {streamer} is now LIVE on Twitch!\n{title}\n👉 {url}"
+
+# Optional image to attach. Leave empty "" for text-only.
+# Must be a direct, public link to a .jpg/.png (under ~5 MB).
+MEDIA_URL = ""
+
+# Leave empty for plain text. Advanced: set to "HTML" or "MarkdownV2"
+# if your MESSAGE_TEXT uses Telegram formatting tags.
+PARSE_MODE = ""
+
+# ---------------------------------------------------------------------------
+# Storage for "already announced" state + the cached Twitch token.
+# Create it once with:   npx wrangler kv namespace create STATE
+# then paste the printed id below (replacing the placeholder).
+# ---------------------------------------------------------------------------
+[[kv_namespaces]]
+binding = "STATE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
